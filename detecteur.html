@@ -13,6 +13,7 @@ h1,h2{font-family:"Inter Tight",Inter,Arial,sans-serif;line-height:1.05;margin:0
 .w{max-width:760px;margin:0 auto;padding:0 18px}
 button,input{font:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+input.bad{border-color:#c0392b!important;background:#fdecea!important}
 </style></head><body>
 <style>
 .hero{background:var(--navy);color:#fff;padding:28px 0 30px}
@@ -106,8 +107,8 @@ footer{padding:18px 0 28px;font-size:13px;color:var(--mut)}
 </style>
 <section class="cta" id="cta"><div class="w">
   <h2>Voir vos fuites, c'est le début. Les maîtriser, c'est un système.</h2>
-  <p>KORA — Mon budget organise votre salaire du jour de paie jusqu'au soir : 6 enveloppes, épargne d'abord, budget de la semaine et du jour, et le bilan de votre année.</p>
-  <ul><li>Outil Excel / Google Sheets, sur téléphone ou ordinateur</li><li>Guide « Mon salaire, mode d'emploi » et carnet à imprimer</li><li>Bonus : Épargne adoucie et messages Solidarité</li></ul>
+  <p>KORA — Mon budget organise votre salaire, du jour de paie au suivi de chaque soir : 6 enveloppes, épargne d'abord, budget de la semaine et du jour, et le bilan de votre année.</p>
+  <ul><li><b>KORA — Mon budget</b> : l'outil Excel / Google Sheets, sur téléphone ou ordinateur</li><li><b>Bonus 1</b> : Guide « Mon salaire, mode d'emploi »</li><li><b>Bonus 2</b> : Carnet à imprimer</li><li><b>Bonus 3</b> : Épargne adoucie, avec les messages Solidarité</li><li><b>Bonus 4</b> : Mon plan en 1 minute</li></ul>
   <a class="go" href="https://korasolutions.mychariow.co" target="_blank" rel="noopener">Organiser mon argent avec KORA →</a>
 </div></section>
 </main>
@@ -125,7 +126,8 @@ const KEY="kora-fuites-v1";
 let rows, pct=50;
 const $=s=>document.querySelector(s);
 const fmt=n=>Math.round(n).toLocaleString("fr-FR").replace(/ |\s/g," ")+" F";
-const num=v=>{const n=parseFloat(String(v).replace(/[^\d.,]/g,"").replace(",","."));return isFinite(n)&&n>0?n:0};
+const num=v=>{const s=String(v);if(s.indexOf("-")>=0)return 0;const n=parseInt(s.replace(/\D/g,""),10);return isFinite(n)&&n>0?n:0};
+document.addEventListener("input",e=>{const t=e.target;if(t.matches&&t.matches("input[inputmode=numeric]"))t.classList.toggle("bad",t.value.indexOf("-")>=0)});
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.rows)){rows=d.rows;pct=d.pct||50;const p=$("#pn"),a=$("#pa");p.value=d.pn||"";a.value=d.pa||"";$("#sal").value=d.sal||"";return}}catch(e){}rows=PRESETS.map(r=>({n:r[0],p:r[1],f:r[2]}))}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({rows,pct,pn:$("#pn").value,pa:$("#pa").value,sal:$("#sal").value}))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
