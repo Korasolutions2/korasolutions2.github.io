@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon plan en 1 minute — KORA</title>
+<meta name="description" content="Mon plan en 1 minute — KORA SOLUTIONS : répartissez votre salaire dans les 6 enveloppes KORA."><!-- Calculateur de budget KORA « Mon plan en 1 minute » : on tape son revenu et ses charges fixes, la page répartit le salaire dans 6 enveloppes (Épargne, Essentiel, Plaisir, Culture, Extra, Solidarité), montants ajustables, budget par semaine et par jour, puis une fiche « mon plan » à copier ou à capturer. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1f30);--ink:light-dark(#17324d,#eef3f7);--mut:light-dark(#5b6b7c,#a9b7c4);--navy:#17324d;--vert:#178c75;--or:#e8b04a;--card:light-dark(#f5f7fa,#17324d);--line:light-dark(#d5dce4,#2c4a66);--in:light-dark(#fdf4df,#22384f);--red:#c0392b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,Arial,sans-serif;line-height:1.05;margin:0}
+.w{max-width:760px;margin:0 auto;padding:0 18px}
+button,input,select{font:inherit}
+input,select{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--in);color:var(--ink);padding:0 10px;font-size:16px}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--or);outline-offset:1px}
+label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+input.bad{border-color:#c0392b!important;background:#fdecea!important}
+</style></head><body>
+<style>
+.hero{background:var(--navy);color:#fff;padding:26px 0 28px}
+.brand{font-weight:600;font-size:14px;color:#e6f5ec}.brand b{color:var(--or)}
+.hero h1{font-size:clamp(34px,8vw,50px);margin:12px 0 8px}
+.hero p{margin:0 0 18px;color:#d9e4ee;max-width:34em}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hero label{color:#cfe0ea}
+.hero input,.hero select{background:#fff;color:#17324d;border-color:transparent}
+.full{grid-column:1/-1}
+</style>
+<header class="hero"><div class="w">
+  <div class="brand">KORA <b>SOLUTIONS</b> · Bonus réservé aux acheteurs</div>
+  <h1>Mon plan en 1&nbsp;minute</h1>
+  <p>Tapez votre revenu : votre salaire est réparti dans les 6 enveloppes KORA. Ajustez ensuite chaque montant à votre vie.</p>
+  <div class="g2">
+    <div class="full"><label for="nm">Votre prénom (facultatif)</label><input id="nm" autocomplete="given-name"></div>
+    <div><label for="mo">Mois</label><select id="mo"></select></div>
+    <div><label for="yr">Année</label><select id="yr"></select></div>
+    <div><label for="rv">Mon revenu du mois (F)</label><input id="rv" inputmode="numeric" placeholder="250 000"></div>
+    <div><label for="ot">Autres rentrées (F)</label><input id="ot" inputmode="numeric" placeholder="0"></div>
+  </div>
+</div></header>
+
+<style>
+.sec{padding:24px 0}
+.sec h2{font-size:24px;margin-bottom:6px}
+.hint{color:var(--mut);font-size:14px;margin:0 0 12px}
+.env{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.env .t{display:flex;align-items:center;gap:10px}
+.env .t i{width:14px;height:14px;border-radius:4px;flex:none}
+.env .t b{display:block}
+.env .t small{display:block;color:var(--mut);font-size:13px;line-height:1.3}
+.env input{text-align:right;font-weight:600}
+.env .pc{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.env .pc span.tr{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.env .pc span.tr em{display:block;height:100%}
+.tot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;margin-top:14px;font-weight:600}
+.tot .v{text-align:right}
+#rest{border-radius:10px;padding:12px 14px;margin-top:12px;font-weight:600}
+.ok{background:light-dark(#e2f1ec,#14463d)}.hi{background:light-dark(#fdf4df,#4a3b17)}.lo{background:light-dark(#f8d3d0,#5a1f1a);color:light-dark(var(--red),#ffd9d4)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
+.btn.pri{background:var(--vert);border-color:var(--vert);color:#fff}
+</style>
+<main>
+<section class="sec"><div class="w">
+  <h2>Mes 6 enveloppes</h2>
+  <p class="hint">Proposition calculée avec les repères KORA. Changez librement chaque montant : l'épargne vient toujours en premier.</p>
+  <div id="envs"></div>
+  <div class="tot"><span>Total réparti</span><span class="v" id="tt">0 F</span><span>Ce que j'ai ce mois-ci</span><span class="v" id="hv">0 F</span></div>
+  <div id="rest" class="ok"></div>
+  <div class="acts"><button class="btn" id="rs">Revenir aux repères</button></div>
+</div></section>
+
+<section class="sec" style="background:var(--card)"><div class="w">
+  <h2>Ce que j'emporte</h2>
+  <p class="hint">Le loyer, les factures et le ravitaillement du mois se paient à part. Indiquez seulement ce que vous dépensez au jour le jour : transport, repas du midi, petits achats.</p>
+  <div class="g2">
+    <div class="full"><label for="fx">Mon budget du quotidien pour le mois (F)</label><input id="fx" inputmode="numeric" placeholder="Ex. 45 000"></div>
+    <div><label>Par semaine</label><input id="wk" readonly tabindex="-1" style="background:transparent;font-weight:600"></div>
+    <div><label>Par jour</label><input id="dy" readonly tabindex="-1" style="background:transparent;font-weight:600;color:var(--vert)"></div>
+  </div>
+  <p class="hint" id="fxw" style="margin-top:10px"></p>
+</div></section>
+
+<style>
+.plan{border:2px solid var(--navy);border-radius:16px;overflow:hidden;background:var(--bg)}
+.plan .hd{background:var(--navy);color:#fff;padding:14px 16px}
+.plan .hd b{font-family:"Inter Tight",Inter,sans-serif;font-size:22px;display:block}
+.plan .hd span{color:#cfe0ea;font-size:14px}
+.plan .bd{padding:8px 16px 14px}
+.pl{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pl:last-child{border:0}
+.pl b{white-space:nowrap}
+.plan .ft{background:var(--card);padding:10px 16px;font-size:13px;color:var(--mut)}
+#cpm{font-size:14px;color:var(--vert);font-weight:600;min-height:22px;margin-top:8px}
+footer{padding:18px 0 28px;font-size:13px;color:var(--mut)}
+</style>
+<section class="sec"><div class="w">
+  <h2>Mon plan</h2>
+  <p class="hint">Téléchargez votre fiche en image ou copiez-la, puis reportez les montants dans l'onglet du mois de votre outil KORA.</p>
+  <div class="plan" id="plan"></div>
+  <div class="acts"><button class="btn pri" id="dl">Télécharger l'image</button><button class="btn" id="sh">Partager</button><button class="btn" id="cp">Copier le texte</button></div>
+  <div id="cpm" aria-live="polite"></div>
+</div></section>
+</main>
+<footer><div class="w">KORA — Mon budget · Repères indicatifs, à adapter à votre situation. Vos chiffres restent sur votre téléphone : rien n'est envoyé. · korasolutions2@gmail.com</div></footer>
+
+<script>
+{
+const ENV=[["Épargne","Mise de côté d'abord : caisse, tontine ou compte",15,"#178c75"],["Essentiel","Loyer, nourriture, transport, factures",50,"#4a7fb5"],["Plaisir","Sorties, restaurant, beauté, abonnements",10,"#3dbe9e"],["Culture","Livres, formations, cours",5,"#7e93b8"],["Extra","Imprévus pour moi",10,"#e8b04a"],["Solidarité","Pour les autres : famille, amis, collègues",10,"#1f7a5e"]];
+const MOIS=["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+const KEY="kora-plan-v1";
+const $=s=>document.querySelector(s);
+const num=v=>{let s=String(v).trim().replace(/[^\d.,]+$/,"");if(s.indexOf("-")>=0)return 0;const m=s.match(/[.,](\d{1,2})\s*$/);if(m){if(/[1-9]/.test(m[1]))return 0;s=s.slice(0,m.index)}const n=parseInt(s.replace(/\D/g,""),10);return isFinite(n)&&n>0?n:0};
+document.addEventListener("input",e=>{const t=e.target;if(t.matches&&t.matches("input[inputmode=numeric]"))t.classList.toggle("bad",t.value.indexOf("-")>=0||(m=>!!m&&/[1-9]/.test(m[1]))(t.value.trim().replace(/[^\d.,]+$/,"").match(/[.,](\d{1,2})$/)))});
+const fmt=n=>Math.round(n).toLocaleString("fr-FR").replace(/ |\s/g," ")+" F";
+const r500=x=>Math.round(x/500)*500;
+let am=null;
+$("#mo").innerHTML=MOIS.map((m,i)=>`<option value="${i}">${m}</option>`).join("");
+const now=new Date(),Y0=now.getFullYear();$("#yr").innerHTML=[Y0-1,Y0,Y0+1,Y0+2,Y0+3].map(y=>`<option value="${y}">${y}</option>`).join("");$("#mo").value=String(now.getMonth());$("#yr").value=String(Y0);
+let custom=false;
+function have(){return num($("#rv").value)+num($("#ot").value)}
+function suggest(){const h=have();const a=ENV.map(e=>r500(h*e[2]/100));a[1]=h-a.reduce((s,v,i)=>i===1?s:s+v,0);if(a[1]<0)a[1]=0;am=a}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d){["nm","rv","ot","fx"].forEach(k=>{if(d[k]!=null)$("#"+k).value=d[k]});if(d.yr&&[...$("#yr").options].some(o=>o.value==d.yr))$("#yr").value=d.yr;if(d.mo!=null)$("#mo").value=d.mo;if(Array.isArray(d.am)&&d.am.length===6)am=d.am;custom=!!d.custom}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({nm:$("#nm").value,rv:$("#rv").value,ot:$("#ot").value,fx:$("#fx").value,yr:$("#yr").value,mo:$("#mo").value,am,custom}))}catch(e){}}
+function drawEnvs(){
+  $("#envs").innerHTML=ENV.map((e,i)=>`<div class="env"><div class="t"><i style="background:${e[3]}"></i><span><b>${i+1}. ${e[0]}</b><small>${e[1]}</small></span></div>
+  <input id="a${i}" inputmode="numeric" aria-label="Montant ${e[0]}" value="${am[i]?Math.round(am[i]):""}">
+  <div class="pc"><span class="tr"><em id="b${i}" style="background:${e[3]}"></em></span><span id="p${i}" style="white-space:nowrap"></span></div></div>`).join("");
+}
+function calc(){
+  const h=have();let t=0;
+  ENV.forEach((e,i)=>{const v=num(am[i]);t+=v;const p=h?v/h*100:0;$("#b"+i).style.width=Math.min(100,p)+"%";$("#p"+i).textContent=(h?Math.round(p)+"\u00a0%":"–")+" · repère "+e[2]+"\u00a0%"});
+  $("#tt").textContent=fmt(t);$("#hv").textContent=fmt(h);
+  const r=h-t,el=$("#rest");
+  if(!h){el.className="hi";el.textContent="Tapez votre revenu pour voir votre plan."}
+  else if(r===0){el.className="ok";el.textContent="Reste à répartir : 0 F. Chaque franc a une mission."}
+  else if(r>0){el.className="hi";el.textContent="Reste à répartir : "+fmt(r)+". Donnez-lui une mission : épargne ou une enveloppe."}
+  else{el.className="lo";el.textContent="Vous dépassez de "+fmt(-r)+". Réduisez d'abord Plaisir ou Extra, sans abandonner votre épargne."}
+  const q=num($("#fx").value),es=num(am[1]);
+  const y=parseInt($("#yr").value)||now.getFullYear(),m=+$("#mo").value,nd=new Date(y,m+1,0).getDate();
+  $("#wk").value=q?fmt(Math.floor(q*7/nd/100)*100):"–";$("#dy").value=q?fmt(Math.floor(q/nd/100)*100):"–";
+  $("#fxw").textContent=q>es+num(am[2])?"Ce budget du quotidien dépasse vos enveloppes Essentiel et Plaisir réunies : vérifiez le montant.":(q?`${MOIS[m]} compte ${nd} jours. Montants arrondis à la centaine inférieure.`:"Remplissez votre budget du quotidien pour savoir combien emporter chaque jour.");
+  const nm=$("#nm").value.trim();
+  const lines=ENV.map((e,i)=>[e[0],num(am[i])]);
+  $("#plan").innerHTML=`<div class="hd"><b></b><span></span></div><div class="bd">${lines.map(l=>`<div class="pl"><span>${l[0]}</span><b>${fmt(l[1])}</b></div>`).join("")}${q?`<div class="pl"><span>Par jour, à emporter</span><b>${fmt(Math.floor(q/nd/100)*100)}</b></div>`:""}</div><div class="ft">Total ${fmt(t)} sur ${fmt(h)} · KORA — Mon budget</div>`;
+  $("#plan .hd b").textContent=nm||"Mon plan";$("#plan .hd span").textContent=(nm?"Mon plan · ":"")+MOIS[m]+" "+y;
+  save();
+}
+function planText(){const h=have(),y=$("#yr").value,m=MOIS[+$("#mo").value],nm=$("#nm").value.trim();
+  return [(nm?nm+" · mon plan":"Mon plan")+" — "+m+" "+y,...ENV.map((e,i)=>e[0]+" : "+fmt(num(am[i]))),...(num($("#fx").value)?["Par jour, à emporter : "+$("#dy").value]:[]),"Total : "+$("#tt").textContent+" sur "+fmt(h),"KORA — Mon budget"].join("\n").replace(/ /g," ")}
+$("#envs").addEventListener("input",e=>{const i=+e.target.id.slice(1);if(isNaN(i))return;am[i]=num(e.target.value);custom=true;calc()});
+["#rv","#ot"].forEach(s=>$(s).addEventListener("input",()=>{if(!custom){suggest();drawEnvs()}calc()}));
+["#fx","#nm"].forEach(s=>$(s).addEventListener("input",calc));$("#mo").addEventListener("change",calc);$("#yr").addEventListener("change",calc);
+$("#rs").addEventListener("click",()=>{custom=false;suggest();drawEnvs();calc()});
+$("#cp").addEventListener("click",async()=>{const m=$("#cpm");try{await navigator.clipboard.writeText(planText());m.textContent="Plan copié. Collez-le dans vos notes ou sur WhatsApp."}catch(e){m.textContent="La copie n'est pas possible ici : faites plutôt une capture d'écran de la fiche."}});
+
+async function planImage(){
+  try{await document.fonts.ready}catch(e){}
+  const W=1080,H=1220,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const F='Inter, Arial, sans-serif',T='"Inter Tight", Inter, Arial, sans-serif';
+  x.fillStyle="#ffffff";x.fillRect(0,0,W,H);
+  x.fillStyle="#17324d";x.fillRect(0,0,W,300);
+  x.fillStyle="#e6f5ec";x.font="600 30px "+F;x.fillText("KORA",70,80);x.fillStyle="#e8b04a";x.fillText("SOLUTIONS",165,80);
+  const nm=$("#nm").value.trim(),m=MOIS[+$("#mo").value],y=$("#yr").value;
+  x.fillStyle="#ffffff";x.font="700 72px "+T;x.fillText(nm||"Mon plan",70,180);
+  x.fillStyle="#cfe0ea";x.font="400 36px "+F;x.fillText((nm?"Mon plan · ":"")+m+" "+y,70,240);
+  let yy=380;
+  ENV.forEach((e,i)=>{x.fillStyle=e[3];x.beginPath();x.arc(88,yy-12,16,0,7);x.fill();
+    x.fillStyle="#17324d";x.font="500 40px "+F;x.fillText(e[0],125,yy);
+    x.font="700 42px "+F;x.textAlign="right";x.fillText(fmt(num(am[i])).replace(/\u00a0/g," "),1010,yy);x.textAlign="left";
+    x.strokeStyle="#d5dce4";x.lineWidth=2;x.beginPath();x.moveTo(70,yy+34);x.lineTo(1010,yy+34);x.stroke();yy+=104});
+  if(num($("#fx").value)){x.fillStyle="#e2f1ec";x.fillRect(70,yy-50,940,110);
+  x.fillStyle="#17324d";x.font="500 38px "+F;x.fillText("Par jour, à emporter",100,yy+15);
+  x.fillStyle="#178c75";x.font="700 44px "+F;x.textAlign="right";x.fillText(($("#dy").value||"–").replace(/\u00a0/g," "),980,yy+15);x.textAlign="left";}
+  x.fillStyle="#5b6b7c";x.font="400 30px "+F;x.fillText("Total "+$("#tt").textContent.replace(/\u00a0/g," ")+" sur "+fmt(have()).replace(/\u00a0/g," ")+" · KORA — Mon budget",70,H-60);
+  return new Promise(r=>c.toBlob(r,"image/png"));
+}
+function fname(){return "Mon-plan-KORA-"+MOIS[+$("#mo").value].normalize("NFD").replace(/[\u0300-\u036f]/g,"")+"-"+$("#yr").value+".png"}
+$("#dl").addEventListener("click",async()=>{const m=$("#cpm");m.textContent="Préparation de l'image…";
+  try{const b=await planImage(),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=fname();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+    m.textContent="Image enregistrée dans vos téléchargements : retrouvez-la dans votre galerie."}
+  catch(e){m.textContent="Le téléchargement n'a pas marché : faites une capture d'écran de la fiche."}});
+$("#sh").addEventListener("click",async()=>{const m=$("#cpm");
+  try{const b=await planImage(),f=new File([b],fname(),{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Mon plan KORA"});m.textContent=""}
+    else m.textContent="Le partage n'est pas disponible ici : utilisez « Télécharger l'image »."}
+  catch(e){m.textContent=e&&e.name==="AbortError"?"":"Le partage n'a pas marché : utilisez « Télécharger l'image »."}});
+load();if(!am)suggest();drawEnvs();calc();
+}
+</script>
+</body></html>
